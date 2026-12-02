@@ -42,3 +42,5 @@ button,input,select{font:inherit}button{color:inherit;cursor:pointer}button:focu
 #packName{margin-bottom:14px}
 #soundToggle[aria-pressed=true]{color:#ffdbb1;background:#28181f99}
 @media(max-width:650px){.heading h1{font-size:clamp(24px,6.5vw,38px)}.mast nav button{padding:6px}.brand{flex-shrink:0}.mast{gap:6px}}
+
+.forgetCode{justify-self:start;background:transparent;border:0;color:#644050;text-decoration:underline;font-size:12px;padding:2px 0;cursor:pointer}

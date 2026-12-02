@@ -59,16 +59,43 @@ $('collection').onclick=()=>{
  dialog('ARCHIVE.EXE　/　派别图鉴','<h2>16 派图鉴</h2><div class="gal"></div>');
  const grid=panel.querySelector('.gal');catalog.types.forEach((t,i)=>{const f=document.createElement('figure'),img=new Image(),cap=document.createElement('figcaption');img.src=window.ART[i];img.alt=t.name+'插画';cap.textContent=t.name;f.append(img,cap);grid.append(f);});
 };
+
+const organizerStorage='ai98.bar.organizer.v1';
+function rememberedCode(){try{return localStorage.getItem(organizerStorage)||'';}catch{return '';}}
+function rememberCode(value){try{if(value)localStorage.setItem(organizerStorage,value);else localStorage.removeItem(organizerStorage);}catch{}}
+async function admitBar(input){
+ const normalized=input.toUpperCase().replace(/[\s-]+/g,'');
+ if(!normalized.startsWith('BARADMIN'))return validateBarCode(input);
+ if(!/^BARADMIN[0-9A-F]{24}$/.test(normalized))throw Error('管理员码格式不完整。');
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('BAR98/organizer/'+normalized));
+ const key=await crypto.subtle.importKey('raw',digest,{name:'AES-GCM'},false,['decrypt']);
+ const envelope=Uint8Array.from(atob('E/qa3qqYglM+MYma9IBmxAQHekM2KbMtJHO37bL+wyAXynU67kNL0h8iziLAsg=='),c=>c.charCodeAt(0));
+ let access;
+ try{access=await crypto.subtle.decrypt({name:'AES-GCM',iv:envelope.slice(0,12)},key,envelope.slice(12));}
+ catch{throw Error('管理员码无效，请核对后重试。');}
+ const quiz=await validateBarCode(new TextDecoder().decode(access));
+ rememberCode(input);
+ return quiz;
+}
+
 function register(){
  dialog('PLAYER.SYS　/　入场登记','<h2>'+packs[active].name+'</h2><form id="join"><label>玩家昵称<input name="nickname" maxlength="16" autocomplete="nickname" placeholder="怎么称呼你？" required></label><div class="pair"><label>年龄<input type="number" name="age" min="1" max="120" step="1" placeholder="岁" required></label><label>性别<select name="gender" required><option value="">请选择</option><option>女</option><option>男</option><option>非二元</option><option>保密</option></select></label></div><label>邀请码<input name="code" maxlength="80" placeholder="输入酒吧版邀请码" autocomplete="off" required></label><div id="joinError" role="alert" class="errorMsg"></div><button class="gold" type="submit">领取这包 →</button></form>');
  const form=$('join'),seq=serial;
+ const saved=rememberedCode();
+ if(saved){
+  const input=form.elements.code;input.type='password';input.value=saved;
+  const forget=document.createElement('button');forget.type='button';forget.className='forgetCode';
+  forget.textContent='已记住管理员码 · 忘记此码';
+  forget.onclick=()=>{rememberCode('');input.value='';input.type='text';forget.remove();input.focus();};
+  input.parentElement.after(forget);
+ }
  form.onsubmit=async e=>{
   e.preventDefault();
   const data=new FormData(form), name=data.get('nickname').trim(),code=data.get('code').normalize('NFKC').replace(/[‐‑‒–—―−]/g,'-').trim(),submit=form.querySelector('[type=submit]');
   if(!name){$('joinError').textContent='昵称还空着呢。';return;}
   if(submit.disabled)return;submit.disabled=true;
   try {
-   catalog = await validateBarCode(code);
+   catalog = await admitBar(code);
    if(seq!==serial||!panel.open)return;
    const id='P98-'+Array.from(crypto.getRandomValues(new Uint8Array(5)),v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();
    tear({name,age:Number(data.get('age')),gender:data.get('gender'),id});
