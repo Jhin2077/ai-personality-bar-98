@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="ai98-site-url" content="https://jhin2077.github.io/ai-personality-bar-98/"><meta name="theme-color" content="#28151e">
+<title>AI Personality · AI人格测试中心｜午夜卡包</title>
+<link rel="stylesheet" href="lobby.css"><link rel="stylesheet" href="play.css">
+</head><body>
+<div id="ambient" aria-hidden="true"></div><div class="glass" aria-hidden="true"></div>
+<header class="mast">
+<div class="brand" aria-label="AI Personality，AI人格测试中心"><b>AI <em>Personality</em><sup>✦</sup></b><span>AI人格测试中心</span></div>
+<nav aria-label="牌桌工具"><button id="collection"><i aria-hidden="true">♧</i> 派别图鉴</button><button id="soundToggle" onclick="window.toggleSound?.()">♫ 静音</button></nav>
+</header>
+<main id="lobby">
+<div class="heading"><h1>挑选你的 <em>AI</em> 人格卡牌</h1></div>
+<div id="shelf" aria-label="选择人格卡包"></div>
+<div class="choose"><div class="stepper"><button id="prevPack" aria-label="上一包">‹</button><div id="dots"></div><button id="nextPack" aria-label="下一包">›</button></div>
+<h2 id="packName" aria-live="polite"></h2>
+<button class="gold" id="openPack">开启人格卡包 <span>→</span></button>
+</div></main>
+<main id="experience" hidden></main>
+<footer class="deskbar"><span><i></i> BAR SESSION</span><span>20 道选择 <b>/</b> 16 种人格</span><button id="fullscreen">⛶ 全屏</button></footer>
+<dialog id="panel"><div class="windowbar"><span id="panelTitle"></span><button id="exitPanel" aria-label="关闭窗口">×</button></div><div id="panelBody"></div></dialog>
+<noscript>请在浏览器中启用 JavaScript。</noscript>
+<script src="data.js"></script><script src="art.js"></script><script src="invite.js"></script><script src="qr.js"></script><script src="play.js"></script><script defer src="effects.js"></script><script src="lobby.js"></script>
+</body></html>
